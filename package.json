@@ -1,6 +1,6 @@
 {
   "name": "distillarium-content",
-  "version": "2027.1.1",
+  "version": "2027.1.2",
   "private": true,
   "type": "module",
   "description": "Контент «Дистиллярия»: вики, справочники, рецепты, медиа и сборка пакета",

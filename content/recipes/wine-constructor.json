@@ -10,16 +10,31 @@
     "note": "Объём, сахар, вода и крепость пересчитываются в конструкторе по выбранной основе и целевой плотности 24–25 °Plato."
   },
   "ingredients": [
-    { "name": "Основа", "amount": "виноград, ягоды, фрукты или концентрированное сусло" },
-    { "name": "Сахар или вода", "amount": "по расчёту до 24–25 °Plato" },
-    { "name": "Винные дрожжи", "amount": "выбираются в конструкторе" },
-    { "name": "Подкормка и стабилизаторы", "amount": "по инструкции для выбранного стиля" }
+    {
+      "name": "Основа",
+      "amount": "виноград, ягоды, фрукты или концентрированное сусло"
+    },
+    {
+      "name": "Сахар или вода",
+      "amount": "по расчёту до 24–25 °Plato"
+    },
+    {
+      "name": "Винные дрожжи",
+      "amount": "выбираются в конструкторе"
+    },
+    {
+      "name": "Подкормка и стабилизаторы",
+      "amount": "по инструкции для выбранного стиля"
+    }
   ],
   "guide": {
     "kind": "wine",
     "wine": {
       "defaultBase": "cabernet-sauvignon",
-      "targetPlatos": [24, 25],
+      "targetPlatos": [
+        24,
+        25
+      ],
       "defaultTargetPlato": 24,
       "defaultAmountKg": 20,
       "concentrateDefaultKg": 8,
@@ -27,42 +42,370 @@
       "spiritAbv": 40,
       "defaultStyle": "dry",
       "bases": [
-        { "id": "grapes-white-table", "title": "Виноград белый столовый", "group": "Виноград", "mode": "juice", "sugarPct": 21, "yieldLPerKg": 0.72, "skins": true, "defaultOnSkins": false, "wildYeast": true, "note": "Сахар 18–24 %, сок 0,7 л/кг. Для белого вина обычно прессуют до брожения." },
-        { "id": "grapes-red-table", "title": "Виноград красный столовый", "group": "Виноград", "mode": "juice", "sugarPct": 21, "yieldLPerKg": 0.72, "skins": true, "defaultOnSkins": true, "wildYeast": true, "note": "Сахар 18–24 %, сок 0,7 л/кг. Красное вино можно делать на мезге." },
-        { "id": "chardonnay", "title": "Шардоне", "group": "Виноград", "mode": "juice", "sugarPct": 21, "yieldLPerKg": 0.68, "skins": true, "defaultOnSkins": false, "wildYeast": true, "note": "Белый технический сорт: 19–23 % сахара." },
-        { "id": "sauvignon-blanc", "title": "Совиньон Блан", "group": "Виноград", "mode": "juice", "sugarPct": 20, "yieldLPerKg": 0.68, "skins": true, "defaultOnSkins": false, "wildYeast": true, "note": "Белый ароматный сорт: 18–22 % сахара." },
-        { "id": "cabernet-sauvignon", "title": "Каберне Совиньон", "group": "Виноград", "mode": "juice", "sugarPct": 22, "yieldLPerKg": 0.68, "skins": true, "defaultOnSkins": true, "wildYeast": true, "note": "Красный технический сорт: 20–24 % сахара, плотная кожица." },
-        { "id": "merlot", "title": "Мерло", "group": "Виноград", "mode": "juice", "sugarPct": 22, "yieldLPerKg": 0.70, "skins": true, "defaultOnSkins": true, "wildYeast": true, "note": "Красный сорт: 20–24 % сахара, мягкие танины." },
-        { "id": "pinot-noir", "title": "Пино Нуар", "group": "Виноград", "mode": "juice", "sugarPct": 20, "yieldLPerKg": 0.68, "skins": true, "defaultOnSkins": true, "wildYeast": true, "note": "Красный сорт: 18–22 % сахара, тонкая кожица." },
-        { "id": "isabella", "title": "Изабелла", "group": "Виноград", "mode": "juice", "sugarPct": 17, "yieldLPerKg": 0.75, "skins": true, "defaultOnSkins": true, "wildYeast": true, "note": "Популярный столовый сорт: 15–19 % сахара, яркий земляничный аромат." },
-        { "id": "lidia", "title": "Лидия", "group": "Виноград", "mode": "juice", "sugarPct": 17, "yieldLPerKg": 0.75, "skins": true, "defaultOnSkins": true, "wildYeast": true, "note": "Столовый сорт: 15–19 % сахара, сок хорошо отделяется." },
-
-        { "id": "cherries", "title": "Вишня", "group": "Ягоды", "mode": "juice", "sugarPct": 11, "yieldLPerKg": 0.65, "skins": true, "defaultOnSkins": true, "wildYeast": true, "note": "Сахар 8–14 %, высокая кислота. Косточки не дробить." },
-        { "id": "plums", "title": "Слива", "group": "Ягоды", "mode": "juice", "sugarPct": 10, "yieldLPerKg": 0.65, "skins": true, "defaultOnSkins": true, "wildYeast": true, "note": "Сахар 8–14 %, много пектина." },
-        { "id": "blackcurrant", "title": "Чёрная смородина", "group": "Ягоды", "mode": "juice", "sugarPct": 8, "yieldLPerKg": 0.65, "skins": true, "defaultOnSkins": false, "wildYeast": true, "note": "Сахар 7–11 %, кислотность 20–30 г/л. Часто разбавляют и купажируют." },
-        { "id": "redcurrant", "title": "Красная и белая смородина", "group": "Ягоды", "mode": "juice", "sugarPct": 7.5, "yieldLPerKg": 0.65, "skins": true, "defaultOnSkins": false, "wildYeast": true, "note": "Сахар 5–10 %, высокая кислота." },
-        { "id": "raspberry", "title": "Малина", "group": "Ягоды", "mode": "juice", "sugarPct": 7, "yieldLPerKg": 0.65, "skins": true, "defaultOnSkins": false, "wildYeast": true, "note": "Сахар 5–9 %, нежная мезга, быстро бродит." },
-        { "id": "blackberry", "title": "Ежевика", "group": "Ягоды", "mode": "juice", "sugarPct": 6, "yieldLPerKg": 0.65, "skins": true, "defaultOnSkins": true, "wildYeast": true, "note": "Сахар 5–8 %, много красящих веществ." },
-        { "id": "blueberry", "title": "Черника", "group": "Ягоды", "mode": "juice", "sugarPct": 7, "yieldLPerKg": 0.65, "skins": true, "defaultOnSkins": true, "wildYeast": true, "note": "Сахар 5–9 %, выраженный аромат." },
-        { "id": "strawberry", "title": "Клубника и земляника", "group": "Ягоды", "mode": "juice", "sugarPct": 7, "yieldLPerKg": 0.60, "skins": true, "defaultOnSkins": false, "wildYeast": true, "note": "Сахар 5–9 %, нежная мезга, аромат легко потерять." },
-        { "id": "gooseberry", "title": "Крыжовник", "group": "Ягоды", "mode": "juice", "sugarPct": 8.5, "yieldLPerKg": 0.65, "skins": true, "defaultOnSkins": false, "wildYeast": true, "note": "Сахар 7–10 %, высокая кислотность." },
-        { "id": "lingonberry", "title": "Брусника", "group": "Ягоды", "mode": "juice", "sugarPct": 8.5, "yieldLPerKg": 0.65, "skins": true, "defaultOnSkins": false, "wildYeast": true, "note": "Сахар 6–9 %, хорошо хранится, много кислоты." },
-        { "id": "cranberry", "title": "Клюква", "group": "Ягоды", "mode": "juice", "sugarPct": 3.5, "yieldLPerKg": 0.65, "skins": true, "defaultOnSkins": false, "wildYeast": true, "note": "Сахар 2–5 %, нужен большой объём сахара или купаж." },
-        { "id": "aronia", "title": "Рябина черноплодная", "group": "Ягоды", "mode": "juice", "sugarPct": 7, "yieldLPerKg": 0.60, "skins": true, "defaultOnSkins": false, "wildYeast": true, "note": "Сахар 5–9 %, плотная мезга, выраженная терпкость." },
-
-        { "id": "apples", "title": "Яблоки", "group": "Фрукты", "mode": "juice", "sugarPct": 10, "yieldLPerKg": 0.65, "skins": false, "defaultOnSkins": false, "wildYeast": true, "note": "Сахар 8–14 %, сок 0,6–0,7 л/кг. Для вина годятся кисло-сладкие сорта." },
-        { "id": "pears", "title": "Груши", "group": "Фрукты", "mode": "juice", "sugarPct": 10, "yieldLPerKg": 0.60, "skins": false, "defaultOnSkins": false, "wildYeast": true, "note": "Сахар 8–13 %, мало кислоты — часто нужен купаж." },
-        { "id": "apricots", "title": "Абрикосы", "group": "Фрукты", "mode": "juice", "sugarPct": 9, "yieldLPerKg": 0.60, "skins": true, "defaultOnSkins": false, "wildYeast": true, "note": "Сахар 7–12 %, косточки удалить." },
-        { "id": "peaches", "title": "Персики", "group": "Фрукты", "mode": "juice", "sugarPct": 9, "yieldLPerKg": 0.60, "skins": true, "defaultOnSkins": false, "wildYeast": true, "note": "Сахар 7–11 %, нежная мезга." },
-
-        { "id": "concentrate-grape", "title": "Виноградное концентрированное сусло", "group": "Концентрат", "mode": "concentrate", "sugarPct": 65, "yieldLPerKg": 0, "skins": false, "defaultOnSkins": false, "wildYeast": false, "note": "Обычно 60–70 °Plato. Разводится водой до 24–25 °Plato; сахар проверяйте по этикетке." }
+        {
+          "id": "grapes-white-table",
+          "title": "Виноград белый столовый",
+          "group": "Виноград",
+          "mode": "juice",
+          "sugarPct": 21,
+          "yieldLPerKg": 0.72,
+          "skins": true,
+          "defaultOnSkins": false,
+          "wildYeast": true,
+          "note": "Сахар 18–24 %, сок 0,7 л/кг. Для белого вина обычно прессуют до брожения."
+        },
+        {
+          "id": "grapes-red-table",
+          "title": "Виноград красный столовый",
+          "group": "Виноград",
+          "mode": "juice",
+          "sugarPct": 21,
+          "yieldLPerKg": 0.72,
+          "skins": true,
+          "defaultOnSkins": true,
+          "wildYeast": true,
+          "note": "Сахар 18–24 %, сок 0,7 л/кг. Красное вино можно делать на мезге."
+        },
+        {
+          "id": "chardonnay",
+          "title": "Шардоне",
+          "group": "Виноград",
+          "mode": "juice",
+          "sugarPct": 21,
+          "yieldLPerKg": 0.68,
+          "skins": true,
+          "defaultOnSkins": false,
+          "wildYeast": true,
+          "note": "Белый технический сорт: 19–23 % сахара."
+        },
+        {
+          "id": "sauvignon-blanc",
+          "title": "Совиньон Блан",
+          "group": "Виноград",
+          "mode": "juice",
+          "sugarPct": 20,
+          "yieldLPerKg": 0.68,
+          "skins": true,
+          "defaultOnSkins": false,
+          "wildYeast": true,
+          "note": "Белый ароматный сорт: 18–22 % сахара."
+        },
+        {
+          "id": "cabernet-sauvignon",
+          "title": "Каберне Совиньон",
+          "group": "Виноград",
+          "mode": "juice",
+          "sugarPct": 22,
+          "yieldLPerKg": 0.68,
+          "skins": true,
+          "defaultOnSkins": true,
+          "wildYeast": true,
+          "note": "Красный технический сорт: 20–24 % сахара, плотная кожица."
+        },
+        {
+          "id": "merlot",
+          "title": "Мерло",
+          "group": "Виноград",
+          "mode": "juice",
+          "sugarPct": 22,
+          "yieldLPerKg": 0.7,
+          "skins": true,
+          "defaultOnSkins": true,
+          "wildYeast": true,
+          "note": "Красный сорт: 20–24 % сахара, мягкие танины."
+        },
+        {
+          "id": "pinot-noir",
+          "title": "Пино Нуар",
+          "group": "Виноград",
+          "mode": "juice",
+          "sugarPct": 20,
+          "yieldLPerKg": 0.68,
+          "skins": true,
+          "defaultOnSkins": true,
+          "wildYeast": true,
+          "note": "Красный сорт: 18–22 % сахара, тонкая кожица."
+        },
+        {
+          "id": "isabella",
+          "title": "Изабелла",
+          "group": "Виноград",
+          "mode": "juice",
+          "sugarPct": 17,
+          "yieldLPerKg": 0.75,
+          "skins": true,
+          "defaultOnSkins": true,
+          "wildYeast": true,
+          "note": "Популярный столовый сорт: 15–19 % сахара, яркий земляничный аромат."
+        },
+        {
+          "id": "lidia",
+          "title": "Лидия",
+          "group": "Виноград",
+          "mode": "juice",
+          "sugarPct": 17,
+          "yieldLPerKg": 0.75,
+          "skins": true,
+          "defaultOnSkins": true,
+          "wildYeast": true,
+          "note": "Столовый сорт: 15–19 % сахара, сок хорошо отделяется."
+        },
+        {
+          "id": "cherries",
+          "title": "Вишня",
+          "group": "Ягоды",
+          "mode": "juice",
+          "sugarPct": 11,
+          "yieldLPerKg": 0.65,
+          "skins": true,
+          "defaultOnSkins": true,
+          "wildYeast": true,
+          "note": "Сахар 8–14 %, высокая кислота. Косточки не дробить."
+        },
+        {
+          "id": "plums",
+          "title": "Слива",
+          "group": "Ягоды",
+          "mode": "juice",
+          "sugarPct": 10,
+          "yieldLPerKg": 0.65,
+          "skins": true,
+          "defaultOnSkins": true,
+          "wildYeast": true,
+          "note": "Сахар 8–14 %, много пектина."
+        },
+        {
+          "id": "blackcurrant",
+          "title": "Чёрная смородина",
+          "group": "Ягоды",
+          "mode": "juice",
+          "sugarPct": 8,
+          "yieldLPerKg": 0.65,
+          "skins": true,
+          "defaultOnSkins": false,
+          "wildYeast": true,
+          "note": "Сахар 7–11 %, кислотность 20–30 г/л. Часто разбавляют и купажируют."
+        },
+        {
+          "id": "redcurrant",
+          "title": "Красная и белая смородина",
+          "group": "Ягоды",
+          "mode": "juice",
+          "sugarPct": 7.5,
+          "yieldLPerKg": 0.65,
+          "skins": true,
+          "defaultOnSkins": false,
+          "wildYeast": true,
+          "note": "Сахар 5–10 %, высокая кислота."
+        },
+        {
+          "id": "raspberry",
+          "title": "Малина",
+          "group": "Ягоды",
+          "mode": "juice",
+          "sugarPct": 7,
+          "yieldLPerKg": 0.65,
+          "skins": true,
+          "defaultOnSkins": false,
+          "wildYeast": true,
+          "note": "Сахар 5–9 %, нежная мезга, быстро бродит."
+        },
+        {
+          "id": "blackberry",
+          "title": "Ежевика",
+          "group": "Ягоды",
+          "mode": "juice",
+          "sugarPct": 6,
+          "yieldLPerKg": 0.65,
+          "skins": true,
+          "defaultOnSkins": true,
+          "wildYeast": true,
+          "note": "Сахар 5–8 %, много красящих веществ."
+        },
+        {
+          "id": "blueberry",
+          "title": "Черника",
+          "group": "Ягоды",
+          "mode": "juice",
+          "sugarPct": 7,
+          "yieldLPerKg": 0.65,
+          "skins": true,
+          "defaultOnSkins": true,
+          "wildYeast": true,
+          "note": "Сахар 5–9 %, выраженный аромат."
+        },
+        {
+          "id": "strawberry",
+          "title": "Клубника и земляника",
+          "group": "Ягоды",
+          "mode": "juice",
+          "sugarPct": 7,
+          "yieldLPerKg": 0.6,
+          "skins": true,
+          "defaultOnSkins": false,
+          "wildYeast": true,
+          "note": "Сахар 5–9 %, нежная мезга, аромат легко потерять."
+        },
+        {
+          "id": "gooseberry",
+          "title": "Крыжовник",
+          "group": "Ягоды",
+          "mode": "juice",
+          "sugarPct": 8.5,
+          "yieldLPerKg": 0.65,
+          "skins": true,
+          "defaultOnSkins": false,
+          "wildYeast": true,
+          "note": "Сахар 7–10 %, высокая кислотность."
+        },
+        {
+          "id": "lingonberry",
+          "title": "Брусника",
+          "group": "Ягоды",
+          "mode": "juice",
+          "sugarPct": 8.5,
+          "yieldLPerKg": 0.65,
+          "skins": true,
+          "defaultOnSkins": false,
+          "wildYeast": true,
+          "note": "Сахар 6–9 %, хорошо хранится, много кислоты."
+        },
+        {
+          "id": "cranberry",
+          "title": "Клюква",
+          "group": "Ягоды",
+          "mode": "juice",
+          "sugarPct": 3.5,
+          "yieldLPerKg": 0.65,
+          "skins": true,
+          "defaultOnSkins": false,
+          "wildYeast": true,
+          "note": "Сахар 2–5 %, нужен большой объём сахара или купаж."
+        },
+        {
+          "id": "aronia",
+          "title": "Рябина черноплодная",
+          "group": "Ягоды",
+          "mode": "juice",
+          "sugarPct": 7,
+          "yieldLPerKg": 0.6,
+          "skins": true,
+          "defaultOnSkins": false,
+          "wildYeast": true,
+          "note": "Сахар 5–9 %, плотная мезга, выраженная терпкость."
+        },
+        {
+          "id": "apples",
+          "title": "Яблоки",
+          "group": "Фрукты",
+          "mode": "juice",
+          "sugarPct": 10,
+          "yieldLPerKg": 0.65,
+          "skins": false,
+          "defaultOnSkins": false,
+          "wildYeast": true,
+          "note": "Сахар 8–14 %, сок 0,6–0,7 л/кг. Для вина годятся кисло-сладкие сорта."
+        },
+        {
+          "id": "pears",
+          "title": "Груши",
+          "group": "Фрукты",
+          "mode": "juice",
+          "sugarPct": 10,
+          "yieldLPerKg": 0.6,
+          "skins": false,
+          "defaultOnSkins": false,
+          "wildYeast": true,
+          "note": "Сахар 8–13 %, мало кислоты — часто нужен купаж."
+        },
+        {
+          "id": "apricots",
+          "title": "Абрикосы",
+          "group": "Фрукты",
+          "mode": "juice",
+          "sugarPct": 9,
+          "yieldLPerKg": 0.6,
+          "skins": true,
+          "defaultOnSkins": false,
+          "wildYeast": true,
+          "note": "Сахар 7–12 %, косточки удалить."
+        },
+        {
+          "id": "peaches",
+          "title": "Персики",
+          "group": "Фрукты",
+          "mode": "juice",
+          "sugarPct": 9,
+          "yieldLPerKg": 0.6,
+          "skins": true,
+          "defaultOnSkins": false,
+          "wildYeast": true,
+          "note": "Сахар 7–11 %, нежная мезга."
+        },
+        {
+          "id": "concentrate-grape",
+          "title": "Виноградное концентрированное сусло",
+          "group": "Концентрат",
+          "mode": "concentrate",
+          "sugarPct": 65,
+          "yieldLPerKg": 0,
+          "skins": false,
+          "defaultOnSkins": false,
+          "wildYeast": false,
+          "note": "Обычно 60–70 °Plato. Разводится водой до 24–25 °Plato; сахар проверяйте по этикетке."
+        }
       ],
       "styles": [
-        { "id": "dry", "title": "Сухое", "short": "Столовое, без остаточного сахара", "description": "Дрожжи сбраживают весь сахар: остаточный сахар до 3 г/л. После стабильной плотности вино снимают с осадка, осветляют и разливают.", "residualSugar": "до 3 г/л", "sweetenSugarGPerL": 0 },
-        { "id": "semi-dry", "title": "Полусухое", "short": "Лёгкая сладость 5–18 г/л", "description": "После полного брожения вино стабилизируют сорбатом калия и метабисульфитом по инструкции, затем подслащивают до 5–18 г/л и выдерживают 2–3 дня.", "residualSugar": "5–18 г/л", "sweetenSugarGPerL": 10 },
-        { "id": "semi-sweet", "title": "Полусладкое", "short": "Сладость 18–45 г/л", "description": "Брожение доводят до конца, стабилизируют сорбатом калия и метабисульфитом, затем добавляют сахарный сироп до 18–45 г/л.", "residualSugar": "18–45 г/л", "sweetenSugarGPerL": 30 },
-        { "id": "sweet", "title": "Сладкое", "short": "Сладость 45–100 г/л", "description": "После полного брожения вино стабилизируют сорбатом калия и метабисульфитом и подслащивают до 45–100 г/л. Не разливайте по бутылкам до полной остановки брожения.", "residualSugar": "45–100 г/л", "sweetenSugarGPerL": 70 },
-        { "id": "fortified", "title": "Креплёное", "short": "Крепление спиртом до 18 % об.", "description": "Брожение останавливают добавлением крепкого спирта 40–45 % об. до 18–20 % об. Можно крепить на остаточной сладости (5–8 °Plato) или после полного брожения.", "residualSugar": "зависит от момента крепления", "sweetenSugarGPerL": 0, "fortifyTargetAbv": 18 }
+        {
+          "id": "dry",
+          "title": "Сухое",
+          "short": "Столовое, без остаточного сахара",
+          "description": "Дрожжи сбраживают весь сахар: остаточный сахар до 3 г/л. После стабильной плотности вино снимают с осадка, осветляют и разливают.",
+          "residualSugar": "до 3 г/л",
+          "sweetenSugarGPerL": 0
+        },
+        {
+          "id": "semi-dry",
+          "title": "Полусухое",
+          "short": "Лёгкая сладость 5–18 г/л",
+          "description": "После полного брожения вино стабилизируют сорбатом калия и метабисульфитом по инструкции, затем подслащивают до 5–18 г/л и выдерживают 2–3 дня.",
+          "residualSugar": "5–18 г/л",
+          "sweetenSugarGPerL": 10
+        },
+        {
+          "id": "semi-sweet",
+          "title": "Полусладкое",
+          "short": "Сладость 18–45 г/л",
+          "description": "Брожение доводят до конца, стабилизируют сорбатом калия и метабисульфитом, затем добавляют сахарный сироп до 18–45 г/л.",
+          "residualSugar": "18–45 г/л",
+          "sweetenSugarGPerL": 30
+        },
+        {
+          "id": "sweet",
+          "title": "Сладкое",
+          "short": "Сладость 45–100 г/л",
+          "description": "После полного брожения вино стабилизируют сорбатом калия и метабисульфитом и подслащивают до 45–100 г/л. Не разливайте по бутылкам до полной остановки брожения.",
+          "residualSugar": "45–100 г/л",
+          "sweetenSugarGPerL": 70
+        },
+        {
+          "id": "fortified",
+          "title": "Креплёное",
+          "short": "Крепление спиртом до 18 % об.",
+          "description": "Брожение останавливают добавлением крепкого спирта 40–45 % об. до 18–20 % об. Можно крепить на остаточной сладости (5–8 °Plato) или после полного брожения.",
+          "residualSugar": "зависит от момента крепления",
+          "sweetenSugarGPerL": 0,
+          "fortifyTargetAbv": 18
+        },
+        {
+          "id": "sparkling",
+          "title": "Игристое",
+          "short": "Вторичное брожение в бутылке, газ и лёгкая игристость",
+          "description": "Классический метод: сухое базовое вино снимают с осадка, добавляют тиражный ликёр (сахар + дрожжи) и разливают в прочные бутылки. Вторичное брожение идёт в бутылке 3–6 недель при 12–16 °C. Осадок можно оставить (pet-nat) или ремюажем собрать в горлышко и удалить (дегоржаж).",
+          "residualSugar": "брют 0–12 г/л",
+          "sweetenSugarGPerL": 0,
+          "carbonationSugarGPerL": 22
+        }
       ]
     },
     "defaultYeast": "universal",
@@ -108,23 +451,130 @@
         "short": "Спиртоустойчивость до 17–18 %",
         "description": "Спиртоустойчивые винные дрожжи для плотного сусла 24–25 °Plato, крепких и полусладких вин: сбраживают до 17–18 % об.",
         "temperature": "18–25 °C"
+      },
+      {
+        "id": "sparkling",
+        "title": "Для игристых",
+        "short": "Вторичное брожение и давление в бутылке",
+        "description": "Спиртоустойчивые и холодостойкие штаммы для игристых вин и сидра: выдерживают давление и хорошо бродят при 12–18 °C. Дрожжи активируют в тёплой воде 25–30 °C и вносят в тиражную смесь перед розливом.",
+        "temperature": "12–18 °C"
       }
     ],
     "yeastProducts": [
-      { "name": "LALVIN Bourgovin RC212", "yeastId": "red", "group": "all", "note": "Красные и ягодные вина: насыщенный цвет, 20–28 °C, 7–9 дней, пакет на 22–24 л" },
-      { "name": "BEERVINGEM Red Wine R15", "yeastId": "red", "group": "all", "note": "Красные вина: мягкое тело и цвет, температура и дозировка по упаковке" },
-      { "name": "LALVIN QA23", "yeastId": "white", "group": "all", "note": "Белые и розовые вина: сохраняет аромат, бродит при 15–22 °C" },
-      { "name": "BEERVINGEM White Wine W14", "yeastId": "white", "group": "all", "note": "Белые вина: чистый фруктовый профиль" },
-      { "name": "LALVIN 71B", "yeastId": "fruit", "group": "all", "note": "Яблоки, груши, ягоды: смягчает яблочную кислоту, 15–30 °C, до 14 %, пакет на 24 л" },
-      { "name": "BEERVINGEM Fruit Wine F18", "yeastId": "fruit", "group": "all", "note": "Фруктово-ягодные вина: подходит для соков и ягодной мезги" },
-      { "name": "LALVIN K1-V1116", "yeastId": "universal", "group": "all", "note": "Универсальные: белые, красные, фруктовые, высокая спиртоустойчивость" },
-      { "name": "BEERVINGEM Universal U18", "yeastId": "universal", "group": "all", "note": "Универсальные: до 18 % об., стабильное брожение" },
-      { "name": "BEERVINGEM с питательной солью", "yeastId": "universal", "group": "all", "note": "Универсальные: питательная соль уже в составе" },
-      { "name": "SP", "yeastId": "universal", "group": "all", "note": "Сухие белые и красные вина: до 17 % об., устойчивы к холоду" },
-      { "name": "LALVIN EC-1118", "yeastId": "high", "group": "all", "note": "Шампанские, сидр, крепкие и фруктовые вина: до 18 %, быстрый старт" },
-      { "name": "LALVIN K1-V1116", "yeastId": "high", "group": "all", "note": "До 18 %, универсальный штамм для крепких вин" },
-      { "name": "BEERVINGEM Universal U18", "yeastId": "high", "group": "all", "note": "До 18 %, для плотного сусла и крепких вин" },
-      { "name": "SP", "yeastId": "high", "group": "all", "note": "До 17 %, выдерживает холодное брожение" }
+      {
+        "name": "LALVIN Bourgovin RC212",
+        "yeastId": "red",
+        "group": "all",
+        "note": "Красные и ягодные вина: насыщенный цвет, 20–28 °C, 7–9 дней, пакет на 22–24 л"
+      },
+      {
+        "name": "BEERVINGEM Red Wine R15",
+        "yeastId": "red",
+        "group": "all",
+        "note": "Красные вина: мягкое тело и цвет, температура и дозировка по упаковке"
+      },
+      {
+        "name": "LALVIN QA23",
+        "yeastId": "white",
+        "group": "all",
+        "note": "Белые и розовые вина: сохраняет аромат, бродит при 15–22 °C"
+      },
+      {
+        "name": "BEERVINGEM White Wine W14",
+        "yeastId": "white",
+        "group": "all",
+        "note": "Белые вина: чистый фруктовый профиль"
+      },
+      {
+        "name": "LALVIN 71B",
+        "yeastId": "fruit",
+        "group": "all",
+        "note": "Яблоки, груши, ягоды: смягчает яблочную кислоту, 15–30 °C, до 14 %, пакет на 24 л"
+      },
+      {
+        "name": "BEERVINGEM Fruit Wine F18",
+        "yeastId": "fruit",
+        "group": "all",
+        "note": "Фруктово-ягодные вина: подходит для соков и ягодной мезги"
+      },
+      {
+        "name": "LALVIN K1-V1116",
+        "yeastId": "universal",
+        "group": "all",
+        "note": "Универсальные: белые, красные, фруктовые, высокая спиртоустойчивость"
+      },
+      {
+        "name": "BEERVINGEM Universal U18",
+        "yeastId": "universal",
+        "group": "all",
+        "note": "Универсальные: до 18 % об., стабильное брожение"
+      },
+      {
+        "name": "BEERVINGEM с питательной солью",
+        "yeastId": "universal",
+        "group": "all",
+        "note": "Универсальные: питательная соль уже в составе"
+      },
+      {
+        "name": "SP",
+        "yeastId": "universal",
+        "group": "all",
+        "note": "Сухие белые и красные вина: до 17 % об., устойчивы к холоду"
+      },
+      {
+        "name": "LALVIN EC-1118",
+        "yeastId": "high",
+        "group": "all",
+        "note": "Шампанские, сидр, крепкие и фруктовые вина: до 18 %, быстрый старт"
+      },
+      {
+        "name": "LALVIN K1-V1116",
+        "yeastId": "high",
+        "group": "all",
+        "note": "До 18 %, универсальный штамм для крепких вин"
+      },
+      {
+        "name": "BEERVINGEM Universal U18",
+        "yeastId": "high",
+        "group": "all",
+        "note": "До 18 %, для плотного сусла и крепких вин"
+      },
+      {
+        "name": "SP",
+        "yeastId": "high",
+        "group": "all",
+        "note": "До 17 %, выдерживает холодное брожение"
+      },
+      {
+        "name": "LALVIN EC-1118",
+        "yeastId": "sparkling",
+        "group": "all",
+        "note": "Классика для игристых и шампанских: до 18 %, быстрый старт, хорошо работает при 12–18 °C"
+      },
+      {
+        "name": "LALVIN QA23",
+        "yeastId": "sparkling",
+        "group": "all",
+        "note": "Белые игристые и розовые: сохраняет аромат, 15–22 °C"
+      },
+      {
+        "name": "LALVIN DV10",
+        "yeastId": "sparkling",
+        "group": "all",
+        "note": "Игристые и белые вина: нейтральный профиль, устойчивость к давлению"
+      },
+      {
+        "name": "BEERVINGEM Universal U18",
+        "yeastId": "sparkling",
+        "group": "all",
+        "note": "До 18 %, надёжное вторичное брожение"
+      },
+      {
+        "name": "LALVIN K1-V1116",
+        "yeastId": "sparkling",
+        "group": "all",
+        "note": "Универсальные и игристые: спиртоустойчивость и холодостойкость"
+      }
     ],
     "tips": [
       {
@@ -154,6 +604,10 @@
       {
         "title": "Гигиена и доступ кислорода",
         "text": "Вся посуда и инструменты должны быть чистыми и продезинфицированными. После активного брожения сусло и вино защищают от кислорода: ёмкость заполняют почти доверху, гидрозатвор не открывают без необходимости, переливку делают сифоном без разбрызгивания."
+      },
+      {
+        "title": "Как сделать игристое вино",
+        "text": "Сначала делают сухое базовое вино 10–12 % об. и снимают с осадка. Для насыщения углекислотой добавляют 20–25 г сахара на литр на весь объём (обычно 20–25 г/л) и свежие дрожжи для игристых, затем разливают в толстостенные бутылки с плотной укупоркой. Вторичное брожение идёт 3–6 недель при 12–16 °C. Избыток сахара и слабая бутылка могут привести к разрыву — соблюдайте расчёт и технику безопасности."
       }
     ],
     "stepVariants": [
@@ -165,23 +619,31 @@
       {
         "stepKey": "prepare",
         "onSkins": false,
-        "baseModes": ["juice"],
+        "baseModes": [
+          "juice"
+        ],
         "description": "Возьмите чистую бродильную ёмкость объёмом не меньше {vessel} л: {juice} л сусла плюс запас 15% под пену. Вымойте ёмкость, гидрозатвор, сифон и инструменты, обработайте дезинфицирующим средством и дайте высохнуть."
       },
       {
         "stepKey": "prepare",
-        "baseModes": ["concentrate"],
+        "baseModes": [
+          "concentrate"
+        ],
         "description": "Возьмите чистую бродильную ёмкость объёмом не меньше {vessel} л. Вымойте ёмкость, гидрозатвор, сифон и инструменты, обработайте дезинфицирующим средством и дайте высохнуть."
       },
       {
         "stepKey": "crush",
-        "baseModes": ["juice"],
+        "baseModes": [
+          "juice"
+        ],
         "title": "Дробить сырьё и измерить плотность сока",
         "description": "Переберите {base} ({baseAmount} кг), удалите гниль, листья и плодоножки. Дробите сырьё, отожмите немного сока в чистый мерный цилиндр и измерьте плотность ареометром-сахаромером АС-3 или рефрактометром. Запишите показание: сейчас в соке около {measuredPlato} °Plato."
       },
       {
         "stepKey": "crush",
-        "baseModes": ["concentrate"],
+        "baseModes": [
+          "concentrate"
+        ],
         "title": "Подготовить концентрированное сусло",
         "description": "Проверьте упаковку {base}: сахар и срок годности. Возьмите {baseAmount} кг концентрата плотностью около {measuredPlato} °Plato. Если на упаковке указана другая плотность, измените её значение в конструкторе до начала расчёта."
       },
@@ -192,7 +654,9 @@
       },
       {
         "stepKey": "yeast",
-        "yeasts": ["wild"],
+        "yeasts": [
+          "wild"
+        ],
         "title": "Оставить дикие дрожжи",
         "description": "Не мойте сырьё и не добавляйте сульфиты на старте. Перемешайте сусло, закройте ёмкость гидрозатвором и поставьте в тёплое место 18–24 °C. Первые 2–3 дня 1–2 раза в день утапливайте шапку мезги чистой ложкой. Если через 2–3 дня нет признаков брожения или появился уксусный запах, используйте культурные винные дрожжи."
       },
@@ -232,30 +696,45 @@
       },
       {
         "stepKey": "finish",
-        "styles": ["dry"],
+        "styles": [
+          "dry"
+        ],
         "title": "Снять вино с основного осадка",
         "description": "Когда плотность стабильна 48 часов и близка к нулю, аккуратно перелейте вино сифоном в чистую продезинфицированную ёмкость, оставив плотный осадок на дне. Старайтесь не захватить муть. Добавьте метабисульфит по инструкции, если планируете долгую выдержку."
       },
       {
         "stepKey": "finish",
-        "styles": ["semi-dry", "semi-sweet", "sweet"],
+        "styles": [
+          "semi-dry",
+          "semi-sweet",
+          "sweet"
+        ],
         "title": "Стабилизировать вино перед подслащением",
         "description": "Дождитесь, пока плотность стабильна 48 часов и близка к нулю. Снимите вино с осадка в чистую ёмкость, затем внесите сорбат калия и метабисульфит по инструкции производителя и тщательно перемешайте. Оставьте на 24–48 часов, чтобы остановить дрожжи. Не добавляйте сахар до полной стабилизации — иначе брожение возобновится."
       },
       {
         "stepKey": "finish",
-        "styles": ["fortified"],
+        "styles": [
+          "fortified"
+        ],
         "title": "Закрепить вино спиртом",
         "description": "Добавьте к вину {fortifySpirit} л крепкого спирта 40–45 % об., чтобы получить около {fortifyTarget} % об. Спирт вливайте тонкой струйкой при постоянном перемешивании. Для сладкого креплёного крепите, пока плотность ещё 5–8 °Plato; для сухого — после полного брожения. После крепления оставьте вино на 2–3 недели."
       },
       {
         "stepKey": "backsweeten",
-        "styles": ["dry", "fortified"],
+        "styles": [
+          "dry",
+          "fortified"
+        ],
         "hidden": true
       },
       {
         "stepKey": "backsweeten",
-        "styles": ["semi-dry", "semi-sweet", "sweet"],
+        "styles": [
+          "semi-dry",
+          "semi-sweet",
+          "sweet"
+        ],
         "title": "Подсластить вино",
         "description": "Растворите {sweetenSugar} кг сахара или декстрозы в небольшом объёме воды, прокипятите и остудите до 20–25 °C. Внесите сироп в стабилизированное вино при перемешивании. Через 2–3 дня проверьте вкус: ориентир для стиля «{style}» — {residualSugar}. Если брожение возобновилось, добавьте сорбат калия по инструкции и подождите ещё несколько дней."
       },
@@ -268,20 +747,120 @@
         "stepKey": "bottle",
         "title": "Разлить по бутылкам и выдержать",
         "description": "Убедитесь, что вино стабильно и не бродит. Разлейте его по чистым бутылкам почти до горлышка, плотно укупорьте и храните в тёмном прохладном месте. Первую дегустацию можно провести через 2–4 недели, лучшее раскрытие обычно через 2–6 месяцев."
+      },
+      {
+        "stepKey": "finish",
+        "styles": [
+          "sparkling"
+        ],
+        "title": "Подготовить базовое вино к тиражу",
+        "description": "Доведите сухое вино до стабильной плотности 48 часов, снимите с осадка сифоном в чистую ёмкость. Добавьте метабисульфит по инструкции, если нужно защитить вино от окисления, но не вносите сорбат калия: дрожжи должны работать во вторичном брожении."
+      },
+      {
+        "stepKey": "backsweeten",
+        "styles": [
+          "sparkling"
+        ],
+        "hidden": true
+      },
+      {
+        "stepKey": "sparkling",
+        "styles": [
+          "sparkling"
+        ],
+        "title": "Добавить тиражный сахар и разлить в бутылки",
+        "description": "Растворите {carbonationSugar} кг сахара в небольшом объёме воды, прокипятите и остудите до 20–25 °C. Смешайте с вином и активированными дрожжами для игристых ({product}). Разлейте в толстостенные бутылки для игристых, оставив 2–3 см до горлышка, и плотно закупорьте. Храните при 12–16 °C 3–6 недель."
+      },
+      {
+        "stepKey": "sparkling",
+        "styles": [
+          "dry",
+          "semi-dry",
+          "semi-sweet",
+          "sweet",
+          "fortified"
+        ],
+        "hidden": true
       }
     ]
   },
   "steps": [
-    { "key": "prepare", "title": "Подготовить ёмкость и инструменты", "afterDays": 0, "wikiId": "articles/brodilnaya-emkost", "description": "Подготовьте чистую бродильную ёмкость с запасом объёма, гидрозатвор, сифон и дезинфекцию." },
-    { "key": "crush", "title": "Подготовить сырьё и измерить плотность сока", "afterDays": 0, "wikiId": "articles/areometr-saharomer", "description": "Дробите виноград или ягоды, отожмите немного сока и измерьте плотность ареометром-сахаромером АС-3." },
-    { "key": "adjust", "title": "Довести сусло до целевой плотности", "afterDays": 0, "wikiId": "articles/areometr-saharomer", "description": "Добавьте сахар или воду, чтобы вывести сусло на 24–25 °Plato, затем снова измерьте плотность." },
-    { "key": "yeast", "title": "Внести дрожжи", "afterDays": 0, "description": "Выберите дикие дрожжи или активируйте подходящий винный штамм и внесите в подготовленное сусло." },
-    { "key": "check", "title": "Проверить начало брожения", "afterDays": 1, "description": "Проверьте признаки брожения и поддерживайте нужную температуру." },
-    { "key": "macerate", "title": "Снять с мезги и измерить плотность (день 5)", "afterDays": 4, "wikiId": "articles/areometr-saharomer", "description": "Через 5–7 дней отделите мезгу и измерьте плотность ареометром-сахаромером АС-3." },
-    { "key": "finish_measure", "title": "Повторный замер и проверка готовности (день 14)", "afterDays": 9, "wikiId": "articles/areometr-saharomer", "description": "Измерьте плотность повторно и проверьте стабильность показаний 48 часов." },
-    { "key": "finish", "title": "Завершить основное брожение", "afterDays": 3, "description": "Снимите вино с осадка или стабилизируйте его в зависимости от выбранного стиля." },
-    { "key": "backsweeten", "title": "Подсластить вино", "afterDays": 2, "description": "Для полусухого, полусладкого и сладкого стиля добавьте сахарный сироп после стабилизации." },
-    { "key": "clear", "title": "Осветлить и снять с осадка", "afterDays": 2, "description": "Осветлите вино и аккуратно снимите с осадка сифоном." },
-    { "key": "bottle", "title": "Разлить по бутылкам и выдержать", "afterDays": 3, "description": "Разлейте стабильное вино по чистым бутылкам и храните в прохладном тёмном месте." }
+    {
+      "key": "prepare",
+      "title": "Подготовить ёмкость и инструменты",
+      "afterDays": 0,
+      "wikiId": "articles/brodilnaya-emkost",
+      "description": "Подготовьте чистую бродильную ёмкость с запасом объёма, гидрозатвор, сифон и дезинфекцию."
+    },
+    {
+      "key": "crush",
+      "title": "Подготовить сырьё и измерить плотность сока",
+      "afterDays": 0,
+      "wikiId": "articles/areometr-saharomer",
+      "description": "Дробите виноград или ягоды, отожмите немного сока и измерьте плотность ареометром-сахаромером АС-3."
+    },
+    {
+      "key": "adjust",
+      "title": "Довести сусло до целевой плотности",
+      "afterDays": 0,
+      "wikiId": "articles/areometr-saharomer",
+      "description": "Добавьте сахар или воду, чтобы вывести сусло на 24–25 °Plato, затем снова измерьте плотность."
+    },
+    {
+      "key": "yeast",
+      "title": "Внести дрожжи",
+      "afterDays": 0,
+      "description": "Выберите дикие дрожжи или активируйте подходящий винный штамм и внесите в подготовленное сусло."
+    },
+    {
+      "key": "check",
+      "title": "Проверить начало брожения",
+      "afterDays": 1,
+      "description": "Проверьте признаки брожения и поддерживайте нужную температуру."
+    },
+    {
+      "key": "macerate",
+      "title": "Снять с мезги и измерить плотность (день 5)",
+      "afterDays": 4,
+      "wikiId": "articles/areometr-saharomer",
+      "description": "Через 5–7 дней отделите мезгу и измерьте плотность ареометром-сахаромером АС-3."
+    },
+    {
+      "key": "finish_measure",
+      "title": "Повторный замер и проверка готовности (день 14)",
+      "afterDays": 9,
+      "wikiId": "articles/areometr-saharomer",
+      "description": "Измерьте плотность повторно и проверьте стабильность показаний 48 часов."
+    },
+    {
+      "key": "finish",
+      "title": "Завершить основное брожение",
+      "afterDays": 3,
+      "description": "Снимите вино с осадка или стабилизируйте его в зависимости от выбранного стиля."
+    },
+    {
+      "key": "backsweeten",
+      "title": "Подсластить вино",
+      "afterDays": 2,
+      "description": "Для полусухого, полусладкого и сладкого стиля добавьте сахарный сироп после стабилизации."
+    },
+    {
+      "key": "sparkling",
+      "title": "Провести вторичное брожение в бутылках",
+      "afterDays": 2,
+      "description": "Для игристого стиля добавьте тиражный сахар и дрожжи, разлейте по бутылкам и выдерживайте при 12–16 °C."
+    },
+    {
+      "key": "clear",
+      "title": "Осветлить и снять с осадка",
+      "afterDays": 2,
+      "description": "Осветлите вино и аккуратно снимите с осадка сифоном."
+    },
+    {
+      "key": "bottle",
+      "title": "Разлить по бутылкам и выдержать",
+      "afterDays": 3,
+      "description": "Разлейте стабильное вино по чистым бутылкам и храните в прохладном тёмном месте."
+    }
   ]
 }

@@ -593,7 +593,7 @@ function loadTypedObjects(contentDir, errors) {
       } else if (typeof guide.kind !== "string" || !guide.kind.trim()) {
         errors.push(`${where}: guide.kind должен быть непустой строкой`);
       } else {
-        if (guide.kind !== "sugar-wash" && guide.kind !== "wine") {
+        if (!["sugar-wash", "wine", "grain", "beer"].includes(guide.kind)) {
           errors.push(`${where}: guide.kind "${guide.kind}" не поддерживается`);
         }
         const stepKeys = new Set(
@@ -620,6 +620,12 @@ function loadTypedObjects(contentDir, errors) {
                 errors.push(`${where}: дубль guide.yeasts id "${yeast.id}"`);
               }
               yeastIds.add(yeast.id);
+            }
+            if (
+              yeast.attenuation !== undefined &&
+              (typeof yeast.attenuation !== "number" || !Number.isFinite(yeast.attenuation) || yeast.attenuation < 30 || yeast.attenuation > 100)
+            ) {
+              errors.push(`${where}: guide.yeasts[${index}].attenuation должен быть числом 30–100`);
             }
           });
         }
@@ -658,6 +664,8 @@ function loadTypedObjects(contentDir, errors) {
         }
 
         const styleIds = new Set();
+        const schemeIds = new Set();
+        const presetIds = new Set();
         if (guide.kind === "sugar-wash") {
           const sugar = guide.sugar;
           if (!sugar || typeof sugar !== "object" || Array.isArray(sugar)) {
@@ -784,10 +792,173 @@ function loadTypedObjects(contentDir, errors) {
                 ) {
                   errors.push(`${where}: guide.wine.styles[${index}].fortifyTargetAbv задан некорректно`);
                 }
+                if (
+                  style.carbonationSugarGPerL !== undefined &&
+                  (typeof style.carbonationSugarGPerL !== "number" || !Number.isFinite(style.carbonationSugarGPerL) || style.carbonationSugarGPerL < 0)
+                ) {
+                  errors.push(`${where}: guide.wine.styles[${index}].carbonationSugarGPerL должен быть ≥ 0`);
+                }
               });
             }
             if (typeof wine.defaultStyle !== "string" || !styleIds.has(wine.defaultStyle)) {
               errors.push(`${where}: guide.wine.defaultStyle не найден среди styles`);
+            }
+          }
+        }
+
+        if (guide.kind === "grain") {
+          const grain = guide.grain;
+          if (!grain || typeof grain !== "object" || Array.isArray(grain)) {
+            errors.push(`${where}: guide.grain должен быть объектом`);
+          } else {
+            const grainIds = new Set();
+            if (!Array.isArray(grain.grains) || grain.grains.length === 0) {
+              errors.push(`${where}: guide.grain.grains должен быть непустым массивом`);
+            } else {
+              grain.grains.forEach((item, index) => {
+                for (const field of ["id", "title", "group", "note"]) {
+                  if (typeof item?.[field] !== "string" || !item[field].trim()) {
+                    errors.push(`${where}: у guide.grain.grains[${index}] нет ${field}`);
+                  }
+                }
+                if (typeof item?.starchPct !== "number" || item.starchPct <= 0 || item.starchPct > 100) {
+                  errors.push(`${where}: guide.grain.grains[${index}].starchPct задан некорректно`);
+                }
+                if (typeof item?.id === "string" && item.id.trim()) grainIds.add(item.id);
+              });
+            }
+            if (typeof grain.defaultGrain !== "string" || !grainIds.has(grain.defaultGrain)) {
+              errors.push(`${where}: guide.grain.defaultGrain не найден среди grains`);
+            }
+            if (typeof grain.defaultAmountKg !== "number" || grain.defaultAmountKg <= 0) {
+              errors.push(`${where}: guide.grain.defaultAmountKg должен быть положительным`);
+            }
+            if (
+              !Array.isArray(grain.hydromodules) ||
+              grain.hydromodules.length === 0 ||
+              grain.hydromodules.some((v) => typeof v !== "number" || v <= 0)
+            ) {
+              errors.push(`${where}: guide.grain.hydromodules задан некорректно`);
+            } else if (!grain.hydromodules.includes(grain.defaultHydromodule)) {
+              errors.push(`${where}: guide.grain.defaultHydromodule должен входить в hydromodules`);
+            }
+            if (!Array.isArray(grain.schemes) || grain.schemes.length === 0) {
+              errors.push(`${where}: guide.grain.schemes должен быть непустым массивом`);
+            } else {
+              grain.schemes.forEach((item, index) => {
+                for (const field of ["id", "title", "short", "description", "temperature"]) {
+                  if (typeof item?.[field] !== "string" || !item[field].trim()) {
+                    errors.push(`${where}: у guide.grain.schemes[${index}] нет ${field}`);
+                  }
+                }
+                if (typeof item?.id === "string" && item.id.trim()) {
+                  if (schemeIds.has(item.id)) errors.push(`${where}: дубль guide.grain.schemes id "${item.id}"`);
+                  schemeIds.add(item.id);
+                }
+              });
+            }
+            if (!schemeIds.has(grain.defaultScheme)) {
+              errors.push(`${where}: guide.grain.defaultScheme не найден среди schemes`);
+            }
+          }
+        }
+
+        if (guide.kind === "beer") {
+          const beer = guide.beer;
+          if (!beer || typeof beer !== "object" || Array.isArray(beer)) {
+            errors.push(`${where}: guide.beer должен быть объектом`);
+          } else {
+            const maltIds = new Set();
+            const hopIds = new Set();
+            if (!Array.isArray(beer.malts) || beer.malts.length === 0) {
+              errors.push(`${where}: guide.beer.malts должен быть непустым массивом`);
+            } else {
+              beer.malts.forEach((item, index) => {
+                for (const field of ["id", "title", "group"]) {
+                  if (typeof item?.[field] !== "string" || !item[field].trim()) {
+                    errors.push(`${where}: у guide.beer.malts[${index}] нет ${field}`);
+                  }
+                }
+                if (typeof item?.potential !== "number" || item.potential <= 0) {
+                  errors.push(`${where}: guide.beer.malts[${index}].potential задан некорректно`);
+                }
+                if (typeof item?.colorEbc !== "number" || item.colorEbc < 0) {
+                  errors.push(`${where}: guide.beer.malts[${index}].colorEbc задан некорректно`);
+                }
+                if (typeof item?.id === "string" && item.id.trim()) {
+                  if (maltIds.has(item.id)) errors.push(`${where}: дубль guide.beer.malts id "${item.id}"`);
+                  maltIds.add(item.id);
+                }
+              });
+            }
+            if (!Array.isArray(beer.hops) || beer.hops.length === 0) {
+              errors.push(`${where}: guide.beer.hops должен быть непустым массивом`);
+            } else {
+              beer.hops.forEach((item, index) => {
+                for (const field of ["id", "title", "group"]) {
+                  if (typeof item?.[field] !== "string" || !item[field].trim()) {
+                    errors.push(`${where}: у guide.beer.hops[${index}] нет ${field}`);
+                  }
+                }
+                if (typeof item?.alphaPct !== "number" || item.alphaPct <= 0 || item.alphaPct > 30) {
+                  errors.push(`${where}: guide.beer.hops[${index}].alphaPct задан некорректно`);
+                }
+                if (typeof item?.id === "string" && item.id.trim()) {
+                  if (hopIds.has(item.id)) errors.push(`${where}: дубль guide.beer.hops id "${item.id}"`);
+                  hopIds.add(item.id);
+                }
+              });
+            }
+            if (!Array.isArray(beer.presets) || beer.presets.length === 0) {
+              errors.push(`${where}: guide.beer.presets должен быть непустым массивом`);
+            } else {
+              beer.presets.forEach((preset, index) => {
+                for (const field of ["id", "title", "short", "description", "style"]) {
+                  if (typeof preset?.[field] !== "string" || !preset[field].trim()) {
+                    errors.push(`${where}: у guide.beer.presets[${index}] нет ${field}`);
+                  }
+                }
+                if (!Array.isArray(preset?.malts) || preset.malts.length === 0) {
+                  errors.push(`${where}: guide.beer.presets[${index}].malts должен быть непустым массивом`);
+                } else {
+                  preset.malts.forEach((m, i) => {
+                    if (!maltIds.has(m?.maltId) || typeof m?.kg !== "number" || m.kg <= 0) {
+                      errors.push(`${where}: guide.beer.presets[${index}].malts[${i}] задан некорректно`);
+                    }
+                  });
+                }
+                if (!Array.isArray(preset?.hops) || preset.hops.length === 0) {
+                  errors.push(`${where}: guide.beer.presets[${index}].hops должен быть непустым массивом`);
+                } else {
+                  preset.hops.forEach((h, i) => {
+                    if (
+                      !hopIds.has(h?.hopId) ||
+                      typeof h?.grams !== "number" ||
+                      h.grams <= 0 ||
+                      !Number.isInteger(h?.minutes) ||
+                      h.minutes < 0
+                    ) {
+                      errors.push(`${where}: guide.beer.presets[${index}].hops[${i}] задан некорректно`);
+                    }
+                  });
+                }
+                if (preset?.defaultYeast !== undefined && !yeastIds.has(preset.defaultYeast)) {
+                  errors.push(`${where}: guide.beer.presets[${index}].defaultYeast не найден среди yeast`);
+                }
+                if (typeof preset?.id === "string" && preset.id.trim()) {
+                  if (presetIds.has(preset.id)) errors.push(`${where}: дубль guide.beer.presets id "${preset.id}"`);
+                  presetIds.add(preset.id);
+                }
+              });
+            }
+            if (!presetIds.has(beer.defaultPreset)) {
+              errors.push(`${where}: guide.beer.defaultPreset не найден среди presets`);
+            }
+            if (typeof beer.defaultVolumeL !== "number" || beer.defaultVolumeL <= 0) {
+              errors.push(`${where}: guide.beer.defaultVolumeL должен быть положительным`);
+            }
+            if (typeof beer.defaultEfficiency !== "number" || beer.defaultEfficiency < 30 || beer.defaultEfficiency > 100) {
+              errors.push(`${where}: guide.beer.defaultEfficiency задан некорректно`);
             }
           }
         }
@@ -824,6 +995,20 @@ function loadTypedObjects(contentDir, errors) {
                   variant.baseModes.some((mode) => mode !== "juice" && mode !== "concentrate"))
               ) {
                 errors.push(`${where}: guide.stepVariants[${index}].baseModes задан некорректно`);
+              }
+              if (
+                variant.schemes !== undefined &&
+                (!Array.isArray(variant.schemes) ||
+                  variant.schemes.some((id) => typeof id !== "string" || !schemeIds.has(id)))
+              ) {
+                errors.push(`${where}: guide.stepVariants[${index}].schemes должен ссылаться на схемы`);
+              }
+              if (
+                variant.presets !== undefined &&
+                (!Array.isArray(variant.presets) ||
+                  variant.presets.some((id) => typeof id !== "string" || !presetIds.has(id)))
+              ) {
+                errors.push(`${where}: guide.stepVariants[${index}].presets должен ссылаться на стили пива`);
               }
               if (variant.onSkins !== undefined && typeof variant.onSkins !== "boolean") {
                 errors.push(`${where}: guide.stepVariants[${index}].onSkins должен быть boolean`);
