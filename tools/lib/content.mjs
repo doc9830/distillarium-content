@@ -592,66 +592,36 @@ function loadTypedObjects(contentDir, errors) {
         errors.push(`${where}: guide должен быть объектом`);
       } else if (typeof guide.kind !== "string" || !guide.kind.trim()) {
         errors.push(`${where}: guide.kind должен быть непустой строкой`);
-      } else if (guide.kind === "sugar-wash") {
-        const sugar = guide.sugar;
-        if (!sugar || typeof sugar !== "object" || Array.isArray(sugar)) {
-          errors.push(`${where}: guide.sugar должен быть объектом`);
-        } else {
-          for (const field of ["default", "min", "max"]) {
-            if (typeof sugar[field] !== "number" || !Number.isFinite(sugar[field])) {
-              errors.push(`${where}: guide.sugar.${field} должен быть числом`);
-            }
-          }
-          if (
-            typeof sugar.min === "number" &&
-            typeof sugar.max === "number" &&
-            typeof sugar.default === "number" &&
-            (sugar.min <= 0 || sugar.max < sugar.min || sugar.default < sugar.min || sugar.default > sugar.max)
-          ) {
-            errors.push(`${where}: guide.sugar задан некорректный диапазон`);
-          }
+      } else {
+        if (guide.kind !== "sugar-wash" && guide.kind !== "wine") {
+          errors.push(`${where}: guide.kind "${guide.kind}" не поддерживается`);
         }
-        if (
-          !Array.isArray(guide.hydromodules) ||
-          guide.hydromodules.length === 0 ||
-          guide.hydromodules.some((value) => typeof value !== "number" || !Number.isFinite(value) || value <= 0)
-        ) {
-          errors.push(`${where}: guide.hydromodules должен быть непустым массивом положительных чисел`);
-        } else if (
-          typeof guide.defaultHydromodule !== "number" ||
-          !guide.hydromodules.includes(guide.defaultHydromodule)
-        ) {
-          errors.push(`${where}: guide.defaultHydromodule должен входить в hydromodules`);
-        }
-
         const stepKeys = new Set(
           data.steps
             .filter((step) => step && typeof step === "object" && typeof step.key === "string")
             .map((step) => step.key),
         );
         const yeastIds = new Set();
-        if (guide.yeasts !== undefined) {
-          if (!Array.isArray(guide.yeasts) || guide.yeasts.length === 0) {
-            errors.push(`${where}: guide.yeasts должен быть непустым массивом`);
-          } else {
-            guide.yeasts.forEach((yeast, index) => {
-              if (!yeast || typeof yeast !== "object" || Array.isArray(yeast)) {
-                errors.push(`${where}: guide.yeasts[${index}] должен быть объектом`);
-                return;
+        if (!Array.isArray(guide.yeasts) || guide.yeasts.length === 0) {
+          errors.push(`${where}: guide.yeasts должен быть непустым массивом`);
+        } else {
+          guide.yeasts.forEach((yeast, index) => {
+            if (!yeast || typeof yeast !== "object" || Array.isArray(yeast)) {
+              errors.push(`${where}: guide.yeasts[${index}] должен быть объектом`);
+              return;
+            }
+            for (const field of ["id", "title", "short", "description", "temperature"]) {
+              if (typeof yeast[field] !== "string" || !yeast[field].trim()) {
+                errors.push(`${where}: у guide.yeasts[${index}] нет ${field}`);
               }
-              for (const field of ["id", "title", "short", "description", "temperature"]) {
-                if (typeof yeast[field] !== "string" || !yeast[field].trim()) {
-                  errors.push(`${where}: у guide.yeasts[${index}] нет ${field}`);
-                }
+            }
+            if (typeof yeast.id === "string" && yeast.id.trim()) {
+              if (yeastIds.has(yeast.id)) {
+                errors.push(`${where}: дубль guide.yeasts id "${yeast.id}"`);
               }
-              if (typeof yeast.id === "string" && yeast.id.trim()) {
-                if (yeastIds.has(yeast.id)) {
-                  errors.push(`${where}: дубль guide.yeasts id "${yeast.id}"`);
-                }
-                yeastIds.add(yeast.id);
-              }
-            });
-          }
+              yeastIds.add(yeast.id);
+            }
+          });
         }
         if (
           guide.defaultYeast !== undefined &&
@@ -663,7 +633,7 @@ function loadTypedObjects(contentDir, errors) {
           if (!Array.isArray(guide.yeastProducts)) {
             errors.push(`${where}: guide.yeastProducts должен быть массивом`);
           } else {
-            const groups = new Set(["6", "8-10", "25", "50"]);
+            const sugarGroups = new Set(["6", "8-10", "25", "50"]);
             guide.yeastProducts.forEach((product, index) => {
               if (!product || typeof product !== "object" || Array.isArray(product)) {
                 errors.push(`${where}: guide.yeastProducts[${index}] должен быть объектом`);
@@ -675,7 +645,9 @@ function loadTypedObjects(contentDir, errors) {
               if (typeof product.yeastId !== "string" || !yeastIds.has(product.yeastId)) {
                 errors.push(`${where}: guide.yeastProducts[${index}].yeastId не найден в guide.yeasts`);
               }
-              if (!groups.has(product.group)) {
+              if (typeof product.group !== "string" || !product.group.trim()) {
+                errors.push(`${where}: guide.yeastProducts[${index}].group должен быть непустой строкой`);
+              } else if (guide.kind === "sugar-wash" && !sugarGroups.has(product.group)) {
                 errors.push(`${where}: guide.yeastProducts[${index}].group должен быть 6, 8-10, 25 или 50`);
               }
               if (typeof product.note !== "string" || !product.note.trim()) {
@@ -684,6 +656,142 @@ function loadTypedObjects(contentDir, errors) {
             });
           }
         }
+
+        const styleIds = new Set();
+        if (guide.kind === "sugar-wash") {
+          const sugar = guide.sugar;
+          if (!sugar || typeof sugar !== "object" || Array.isArray(sugar)) {
+            errors.push(`${where}: guide.sugar должен быть объектом`);
+          } else {
+            for (const field of ["default", "min", "max"]) {
+              if (typeof sugar[field] !== "number" || !Number.isFinite(sugar[field])) {
+                errors.push(`${where}: guide.sugar.${field} должен быть числом`);
+              }
+            }
+            if (
+              typeof sugar.min === "number" &&
+              typeof sugar.max === "number" &&
+              typeof sugar.default === "number" &&
+              (sugar.min <= 0 || sugar.max < sugar.min || sugar.default < sugar.min || sugar.default > sugar.max)
+            ) {
+              errors.push(`${where}: guide.sugar задан некорректный диапазон`);
+            }
+          }
+          if (
+            !Array.isArray(guide.hydromodules) ||
+            guide.hydromodules.length === 0 ||
+            guide.hydromodules.some((value) => typeof value !== "number" || !Number.isFinite(value) || value <= 0)
+          ) {
+            errors.push(`${where}: guide.hydromodules должен быть непустым массивом положительных чисел`);
+          } else if (
+            typeof guide.defaultHydromodule !== "number" ||
+            !guide.hydromodules.includes(guide.defaultHydromodule)
+          ) {
+            errors.push(`${where}: guide.defaultHydromodule должен входить в hydromodules`);
+          }
+        }
+
+        if (guide.kind === "wine") {
+          const wine = guide.wine;
+          if (!wine || typeof wine !== "object" || Array.isArray(wine)) {
+            errors.push(`${where}: guide.wine должен быть объектом`);
+          } else {
+            const baseIds = new Set();
+            if (!Array.isArray(wine.bases) || wine.bases.length === 0) {
+              errors.push(`${where}: guide.wine.bases должен быть непустым массивом`);
+            } else {
+              wine.bases.forEach((base, index) => {
+                if (!base || typeof base !== "object" || Array.isArray(base)) {
+                  errors.push(`${where}: guide.wine.bases[${index}] должен быть объектом`);
+                  return;
+                }
+                for (const field of ["id", "title", "group"]) {
+                  if (typeof base[field] !== "string" || !base[field].trim()) {
+                    errors.push(`${where}: у guide.wine.bases[${index}] нет ${field}`);
+                  }
+                }
+                if (base.mode !== "juice" && base.mode !== "concentrate") {
+                  errors.push(`${where}: guide.wine.bases[${index}].mode должен быть juice или concentrate`);
+                }
+                if (typeof base.sugarPct !== "number" || !Number.isFinite(base.sugarPct) || base.sugarPct <= 0) {
+                  errors.push(`${where}: guide.wine.bases[${index}].sugarPct должен быть положительным числом`);
+                }
+                if (base.mode === "juice" && (typeof base.yieldLPerKg !== "number" || base.yieldLPerKg <= 0)) {
+                  errors.push(`${where}: guide.wine.bases[${index}].yieldLPerKg должен быть положительным`);
+                }
+                if (typeof base.id === "string" && base.id.trim()) {
+                  if (baseIds.has(base.id)) {
+                    errors.push(`${where}: дубль guide.wine.bases id "${base.id}"`);
+                  }
+                  baseIds.add(base.id);
+                }
+              });
+            }
+            if (typeof wine.defaultBase !== "string" || !baseIds.has(wine.defaultBase)) {
+              errors.push(`${where}: guide.wine.defaultBase не найден среди bases`);
+            }
+            if (
+              !Array.isArray(wine.targetPlatos) ||
+              wine.targetPlatos.length === 0 ||
+              wine.targetPlatos.some((value) => typeof value !== "number" || !Number.isFinite(value) || value <= 0 || value >= 100)
+            ) {
+              errors.push(`${where}: guide.wine.targetPlatos задан некорректно`);
+            } else if (
+              typeof wine.defaultTargetPlato !== "number" ||
+              !wine.targetPlatos.includes(wine.defaultTargetPlato)
+            ) {
+              errors.push(`${where}: guide.wine.defaultTargetPlato должен входить в targetPlatos`);
+            }
+            for (const field of ["defaultAmountKg", "concentrateDefaultKg", "concentrateDefaultPlato"]) {
+              if (typeof wine[field] !== "number" || !Number.isFinite(wine[field]) || wine[field] <= 0) {
+                errors.push(`${where}: guide.wine.${field} должен быть положительным числом`);
+              }
+            }
+            if (
+              wine.spiritAbv !== undefined &&
+              (typeof wine.spiritAbv !== "number" || !Number.isFinite(wine.spiritAbv) || wine.spiritAbv <= 0)
+            ) {
+              errors.push(`${where}: guide.wine.spiritAbv должен быть положительным числом`);
+            }
+            if (!Array.isArray(wine.styles) || wine.styles.length === 0) {
+              errors.push(`${where}: guide.wine.styles должен быть непустым массивом`);
+            } else {
+              wine.styles.forEach((style, index) => {
+                if (!style || typeof style !== "object" || Array.isArray(style)) {
+                  errors.push(`${where}: guide.wine.styles[${index}] должен быть объектом`);
+                  return;
+                }
+                for (const field of ["id", "title", "short", "description", "residualSugar"]) {
+                  if (typeof style[field] !== "string" || !style[field].trim()) {
+                    errors.push(`${where}: у guide.wine.styles[${index}] нет ${field}`);
+                  }
+                }
+                if (typeof style.id === "string" && style.id.trim()) {
+                  if (styleIds.has(style.id)) {
+                    errors.push(`${where}: дубль guide.wine.styles id "${style.id}"`);
+                  }
+                  styleIds.add(style.id);
+                }
+                if (
+                  style.sweetenSugarGPerL !== undefined &&
+                  (typeof style.sweetenSugarGPerL !== "number" || style.sweetenSugarGPerL < 0)
+                ) {
+                  errors.push(`${where}: guide.wine.styles[${index}].sweetenSugarGPerL должен быть ≥ 0`);
+                }
+                if (
+                  style.fortifyTargetAbv !== undefined &&
+                  (typeof style.fortifyTargetAbv !== "number" || style.fortifyTargetAbv <= 0 || style.fortifyTargetAbv >= 100)
+                ) {
+                  errors.push(`${where}: guide.wine.styles[${index}].fortifyTargetAbv задан некорректно`);
+                }
+              });
+            }
+            if (typeof wine.defaultStyle !== "string" || !styleIds.has(wine.defaultStyle)) {
+              errors.push(`${where}: guide.wine.defaultStyle не найден среди styles`);
+            }
+          }
+        }
+
         if (guide.stepVariants !== undefined) {
           if (!Array.isArray(guide.stepVariants)) {
             errors.push(`${where}: guide.stepVariants должен быть массивом`);
@@ -704,8 +812,29 @@ function loadTypedObjects(contentDir, errors) {
                 errors.push(`${where}: guide.stepVariants[${index}].yeasts должен ссылаться на guide.yeasts`);
               }
               if (
+                variant.styles !== undefined &&
+                (!Array.isArray(variant.styles) ||
+                  variant.styles.some((id) => typeof id !== "string" || !styleIds.has(id)))
+              ) {
+                errors.push(`${where}: guide.stepVariants[${index}].styles должен ссылаться на стили`);
+              }
+              if (
+                variant.baseModes !== undefined &&
+                (!Array.isArray(variant.baseModes) ||
+                  variant.baseModes.some((mode) => mode !== "juice" && mode !== "concentrate"))
+              ) {
+                errors.push(`${where}: guide.stepVariants[${index}].baseModes задан некорректно`);
+              }
+              if (variant.onSkins !== undefined && typeof variant.onSkins !== "boolean") {
+                errors.push(`${where}: guide.stepVariants[${index}].onSkins должен быть boolean`);
+              }
+              if (variant.hidden !== undefined && typeof variant.hidden !== "boolean") {
+                errors.push(`${where}: guide.stepVariants[${index}].hidden должен быть boolean`);
+              }
+              if (
                 variant.title === undefined &&
-                variant.description === undefined
+                variant.description === undefined &&
+                variant.hidden !== true
               ) {
                 errors.push(`${where}: у guide.stepVariants[${index}] нет title или description`);
               }
