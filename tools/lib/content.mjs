@@ -576,6 +576,9 @@ function loadTypedObjects(contentDir, errors) {
       if (step.wikiId !== undefined && (typeof step.wikiId !== "string" || !step.wikiId.trim())) {
         errors.push(`${where}: wikiId шага ${index + 1} должен быть непустой строкой`);
       }
+      if (step.key !== undefined && (typeof step.key !== "string" || !step.key.trim())) {
+        errors.push(`${where}: key шага ${index + 1} должен быть непустой строкой`);
+      }
       if (
         step.description !== undefined &&
         (typeof step.description !== "string" || !step.description.trim())
@@ -619,6 +622,103 @@ function loadTypedObjects(contentDir, errors) {
           !guide.hydromodules.includes(guide.defaultHydromodule)
         ) {
           errors.push(`${where}: guide.defaultHydromodule должен входить в hydromodules`);
+        }
+
+        const stepKeys = new Set(
+          data.steps
+            .filter((step) => step && typeof step === "object" && typeof step.key === "string")
+            .map((step) => step.key),
+        );
+        const yeastIds = new Set();
+        if (guide.yeasts !== undefined) {
+          if (!Array.isArray(guide.yeasts) || guide.yeasts.length === 0) {
+            errors.push(`${where}: guide.yeasts должен быть непустым массивом`);
+          } else {
+            guide.yeasts.forEach((yeast, index) => {
+              if (!yeast || typeof yeast !== "object" || Array.isArray(yeast)) {
+                errors.push(`${where}: guide.yeasts[${index}] должен быть объектом`);
+                return;
+              }
+              for (const field of ["id", "title", "short", "description", "temperature"]) {
+                if (typeof yeast[field] !== "string" || !yeast[field].trim()) {
+                  errors.push(`${where}: у guide.yeasts[${index}] нет ${field}`);
+                }
+              }
+              if (typeof yeast.id === "string" && yeast.id.trim()) {
+                if (yeastIds.has(yeast.id)) {
+                  errors.push(`${where}: дубль guide.yeasts id "${yeast.id}"`);
+                }
+                yeastIds.add(yeast.id);
+              }
+            });
+          }
+        }
+        if (
+          guide.defaultYeast !== undefined &&
+          (typeof guide.defaultYeast !== "string" || !yeastIds.has(guide.defaultYeast))
+        ) {
+          errors.push(`${where}: guide.defaultYeast должен входить в guide.yeasts`);
+        }
+        if (guide.yeastProducts !== undefined) {
+          if (!Array.isArray(guide.yeastProducts)) {
+            errors.push(`${where}: guide.yeastProducts должен быть массивом`);
+          } else {
+            const groups = new Set(["6", "8-10", "25", "50"]);
+            guide.yeastProducts.forEach((product, index) => {
+              if (!product || typeof product !== "object" || Array.isArray(product)) {
+                errors.push(`${where}: guide.yeastProducts[${index}] должен быть объектом`);
+                return;
+              }
+              if (typeof product.name !== "string" || !product.name.trim()) {
+                errors.push(`${where}: у guide.yeastProducts[${index}] нет name`);
+              }
+              if (typeof product.yeastId !== "string" || !yeastIds.has(product.yeastId)) {
+                errors.push(`${where}: guide.yeastProducts[${index}].yeastId не найден в guide.yeasts`);
+              }
+              if (!groups.has(product.group)) {
+                errors.push(`${where}: guide.yeastProducts[${index}].group должен быть 6, 8-10, 25 или 50`);
+              }
+              if (typeof product.note !== "string" || !product.note.trim()) {
+                errors.push(`${where}: у guide.yeastProducts[${index}] нет note`);
+              }
+            });
+          }
+        }
+        if (guide.stepVariants !== undefined) {
+          if (!Array.isArray(guide.stepVariants)) {
+            errors.push(`${where}: guide.stepVariants должен быть массивом`);
+          } else {
+            guide.stepVariants.forEach((variant, index) => {
+              if (!variant || typeof variant !== "object" || Array.isArray(variant)) {
+                errors.push(`${where}: guide.stepVariants[${index}] должен быть объектом`);
+                return;
+              }
+              if (typeof variant.stepKey !== "string" || !stepKeys.has(variant.stepKey)) {
+                errors.push(`${where}: guide.stepVariants[${index}].stepKey не найден в шагах`);
+              }
+              if (
+                variant.yeasts !== undefined &&
+                (!Array.isArray(variant.yeasts) ||
+                  variant.yeasts.some((id) => typeof id !== "string" || !yeastIds.has(id)))
+              ) {
+                errors.push(`${where}: guide.stepVariants[${index}].yeasts должен ссылаться на guide.yeasts`);
+              }
+              if (
+                variant.title === undefined &&
+                variant.description === undefined
+              ) {
+                errors.push(`${where}: у guide.stepVariants[${index}] нет title или description`);
+              }
+              for (const field of ["title", "description"]) {
+                if (
+                  variant[field] !== undefined &&
+                  (typeof variant[field] !== "string" || !variant[field].trim())
+                ) {
+                  errors.push(`${where}: guide.stepVariants[${index}].${field} должен быть непустой строкой`);
+                }
+              }
+            });
+          }
         }
       }
       if (guide.tips !== undefined) {
