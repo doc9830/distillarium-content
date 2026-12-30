@@ -576,7 +576,70 @@ function loadTypedObjects(contentDir, errors) {
       if (step.wikiId !== undefined && (typeof step.wikiId !== "string" || !step.wikiId.trim())) {
         errors.push(`${where}: wikiId шага ${index + 1} должен быть непустой строкой`);
       }
+      if (
+        step.description !== undefined &&
+        (typeof step.description !== "string" || !step.description.trim())
+      ) {
+        errors.push(`${where}: description шага ${index + 1} должен быть непустой строкой`);
+      }
     });
+    if (data.guide !== undefined) {
+      const guide = data.guide;
+      if (!guide || typeof guide !== "object" || Array.isArray(guide)) {
+        errors.push(`${where}: guide должен быть объектом`);
+      } else if (typeof guide.kind !== "string" || !guide.kind.trim()) {
+        errors.push(`${where}: guide.kind должен быть непустой строкой`);
+      } else if (guide.kind === "sugar-wash") {
+        const sugar = guide.sugar;
+        if (!sugar || typeof sugar !== "object" || Array.isArray(sugar)) {
+          errors.push(`${where}: guide.sugar должен быть объектом`);
+        } else {
+          for (const field of ["default", "min", "max"]) {
+            if (typeof sugar[field] !== "number" || !Number.isFinite(sugar[field])) {
+              errors.push(`${where}: guide.sugar.${field} должен быть числом`);
+            }
+          }
+          if (
+            typeof sugar.min === "number" &&
+            typeof sugar.max === "number" &&
+            typeof sugar.default === "number" &&
+            (sugar.min <= 0 || sugar.max < sugar.min || sugar.default < sugar.min || sugar.default > sugar.max)
+          ) {
+            errors.push(`${where}: guide.sugar задан некорректный диапазон`);
+          }
+        }
+        if (
+          !Array.isArray(guide.hydromodules) ||
+          guide.hydromodules.length === 0 ||
+          guide.hydromodules.some((value) => typeof value !== "number" || !Number.isFinite(value) || value <= 0)
+        ) {
+          errors.push(`${where}: guide.hydromodules должен быть непустым массивом положительных чисел`);
+        } else if (
+          typeof guide.defaultHydromodule !== "number" ||
+          !guide.hydromodules.includes(guide.defaultHydromodule)
+        ) {
+          errors.push(`${where}: guide.defaultHydromodule должен входить в hydromodules`);
+        }
+      }
+      if (guide.tips !== undefined) {
+        if (!Array.isArray(guide.tips)) {
+          errors.push(`${where}: guide.tips должен быть массивом`);
+        } else {
+          guide.tips.forEach((tip, index) => {
+            if (!tip || typeof tip !== "object" || Array.isArray(tip)) {
+              errors.push(`${where}: guide.tips[${index}] должен быть объектом`);
+              return;
+            }
+            if (typeof tip.title !== "string" || !tip.title.trim()) {
+              errors.push(`${where}: у guide.tips[${index}] нет title`);
+            }
+            if (typeof tip.text !== "string" || !tip.text.trim()) {
+              errors.push(`${where}: у guide.tips[${index}] нет text`);
+            }
+          });
+        }
+      }
+    }
     recipeTemplates.push({ where, data });
   };
 
